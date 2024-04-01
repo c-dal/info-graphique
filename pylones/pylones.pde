@@ -10,9 +10,9 @@ void setup(){
   background(100);
   eyeY = width/2.;
   eyeZ = 0.; 
-  dirX = width/2.0;
-  dirY = height/2.0;
-  dirZ = 0;
+  dirX = 0.; //width/2.0;
+  dirY = 0.; //height/2.0;
+  dirZ = 0.;
   upX = 0;
   upY = 1;
   upZ = 0;
@@ -59,22 +59,34 @@ void keyPressed(){
       if (keyCode == UP) {
           //eyeY -= dirY/2.;
           // LE CUBE IL EST BIZARRE
-          eyeY += 20.;
-          dirY += 20.;
+          eyeX += dirX;
+          eyeY += dirY;
+          eyeZ += dirZ;
+          dirX += 10.;
+          dirY += 10.;
+          dirZ += 10.;
       } else if (keyCode == DOWN) {
           //eyeY += dirY/2.;
+          eyeX -= dirX;
+          eyeY -= dirY;
+          eyeZ -= dirZ;
+          dirX -= 10.;
+          dirY -= 10.;
+          dirZ -= 10.;
       } else if (keyCode == RIGHT) {
-          dirZ += 20.;
+          dirZ -= 30.;
+          dirX += 10.;
           //eyeX += dirX/2.;
       } else if (keyCode == LEFT) {
-          dirZ -= 20.;
+          dirZ += 30.;
+          dirX -= 10.;
           //eyeX -= dirX/2.;
       }
     } else {
       if (key == 'u' || key == 'U') {
-          dirY -= 20.;
+          dirY -= 30.;
       } else if (key == 'd' || key == 'D') {
-          dirY += 20.;
+          dirY += 30.;
       }
     }  
 }
