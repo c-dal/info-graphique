@@ -11,8 +11,8 @@ void setup(){
   background(100);
   eyeY = 0.;//width/2.;
   eyeZ = 0.;//700.; 
-  dir = new PVector(0., 0.);
-  dirX = 300.;
+  dir = new PVector(300., 0., 0.);
+  dirX = dir.x;
   dirY = dir.y;
   dirZ = dir.z;
   upX = 0;
@@ -65,20 +65,20 @@ void draw(){
   println(eyeX);  
   popMatrix();
   
-  camera(eyeX, eyeY, eyeZ, dirX, dir.x, dir.y, upX, upY, upZ);
+  camera(eyeX, eyeY, eyeZ, dir.x, dir.y, dir.z, upX, upY, upZ);
 }
 
 
 void keyPressed(){
     if (key == CODED) {
       if (keyCode == UP) {
-          eyeX += dirX/50.; //= (eyeX + dirX)/10.;
-          eyeY += dir.x/50.; //= (eyeY + dirY)/10.;
-          eyeZ += dir.y/50.; //= (eyeZ + dirZ)/10.;
+          eyeX += dir.x/50.; //= (eyeX + dirX)/10.;
+          eyeY += dir.y/50.; //= (eyeY + dirY)/10.;
+          eyeZ += dir.z/50.; //= (eyeZ + dirZ)/10.;
       } else if (keyCode == DOWN) {
-          eyeX -= dirX/50.; //= (eyeX - dirX)/10.;
-          eyeY -= dir.x/50.; //= (eyeY - dirY)/10.;
-          eyeZ -= dir.y/50.; //= (eyeZ - dirZ)/10.;
+          eyeX -= dir.x/50.; //= (eyeX - dirX)/10.;
+          eyeY -= dir.y/50.; //= (eyeY - dirY)/10.;
+          eyeZ -= dir.z/50.; //= (eyeZ - dirZ)/10.;
       } else if (keyCode == RIGHT) {
           dir.rotate(PI/10.);
       } else if (keyCode == LEFT) {
@@ -86,9 +86,9 @@ void keyPressed(){
       }
     } else {
       if (key == 'u' || key == 'U') {
-          dir.x -= 30.;
+          dir.y -= 30.;
       } else if (key == 'd' || key == 'D') {
-          dir.x += 30.;
+          dir.y += 30.;
       }
     }  
 }
