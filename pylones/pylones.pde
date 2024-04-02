@@ -4,15 +4,17 @@ float eyeX = width/2.0;
 float eyeY, eyeZ;
 float dirX, dirY, dirZ;
 float upX, upY, upZ;
+PVector dir;
 
 void setup(){
   size(1000, 800, P3D);
   background(100);
-  eyeY = width/2.;
-  eyeZ = 0.; 
-  dirX = 0.; //width/2.0;
-  dirY = 0.; //height/2.0;
-  dirZ = 0.;
+  eyeY = 0.;//width/2.;
+  eyeZ = 0.;//700.; 
+  dir = new PVector(0., 0.);
+  dirX = 300.;
+  dirY = dir.y;
+  dirZ = dir.z;
   upX = 0;
   upY = 1;
   upZ = 0;
@@ -24,14 +26,27 @@ void setup(){
 void grilleSimple(){
   stroke(0);
   strokeWeight(1);
-  int w = width/2;
-  int h = 3*height/4;
+  float minX = -135;
+  float maxX = 127;
+  float minY = -158;
+  float maxY = 159;
+  float minZ = -202.09592;
+  float maxZ =-179.59933;
+  float midZ = (minZ + maxZ)/2.;
+  for (float i = minX; i<=maxX; i+=25){
+    for (float j= minY; j<=maxY; j+=25){
+      line(i, minX, midZ, i, maxY, midZ);
+      line(minX, j, midZ, maxX, j, midZ);
+    }
+  }
+  /*
   for (int i = -w; i<=w; i+=25){
     for (int j = -h; j<=h; j+=25){
       line(i, h, -300, i, -h, -300);
       line(-w, j, -300, w, j, -300);
     }
   }
+  */
 }
 
 void draw(){
@@ -50,43 +65,30 @@ void draw(){
   println(eyeX);  
   popMatrix();
   
-  camera(eyeX, eyeY, eyeZ, dirX, dirY, dirZ, upX, upY, upZ);
+  camera(eyeX, eyeY, eyeZ, dirX, dir.x, dir.y, upX, upY, upZ);
 }
 
 
 void keyPressed(){
     if (key == CODED) {
       if (keyCode == UP) {
-          //eyeY -= dirY/2.;
-          // LE CUBE IL EST BIZARRE
-          eyeX += dirX;
-          eyeY += dirY;
-          eyeZ += dirZ;
-          dirX += 10.;
-          dirY += 10.;
-          dirZ += 10.;
+          eyeX += dirX/50.; //= (eyeX + dirX)/10.;
+          eyeY += dir.x/50.; //= (eyeY + dirY)/10.;
+          eyeZ += dir.y/50.; //= (eyeZ + dirZ)/10.;
       } else if (keyCode == DOWN) {
-          //eyeY += dirY/2.;
-          eyeX -= dirX;
-          eyeY -= dirY;
-          eyeZ -= dirZ;
-          dirX -= 10.;
-          dirY -= 10.;
-          dirZ -= 10.;
+          eyeX -= dirX/50.; //= (eyeX - dirX)/10.;
+          eyeY -= dir.x/50.; //= (eyeY - dirY)/10.;
+          eyeZ -= dir.y/50.; //= (eyeZ - dirZ)/10.;
       } else if (keyCode == RIGHT) {
-          dirZ -= 30.;
-          dirX += 10.;
-          //eyeX += dirX/2.;
+          dir.rotate(PI/10.);
       } else if (keyCode == LEFT) {
-          dirZ += 30.;
-          dirX -= 10.;
-          //eyeX -= dirX/2.;
+          dir.rotate(-PI/10.);
       }
     } else {
       if (key == 'u' || key == 'U') {
-          dirY -= 30.;
+          dir.x -= 30.;
       } else if (key == 'd' || key == 'D') {
-          dirY += 30.;
+          dir.x += 30.;
       }
     }  
 }
