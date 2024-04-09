@@ -1,6 +1,6 @@
 PShape terrain;
 PVector dir;
-PShader shader;
+PShader monProgrammeShader;
 
 float eyeX = 0;
 float eyeY, eyeZ;
@@ -18,6 +18,12 @@ float midZ = (minZ + maxZ)/2.;
 void setup(){
   size(1000, 800, P3D);
   background(100);
+  
+  terrain = loadShape("HYPERSIMPLE/hypersimple.obj");
+  monProgrammeShader = 
+    loadShader("myFragmentShader.glsl",
+               "myVertexShader.glsl"); //2//
+
   eyeY = 0.;
   eyeZ = -188.;
   dir = new PVector(3., 3.0, 0.);
@@ -28,8 +34,7 @@ void setup(){
   upY = 0;
   upZ = -1;
   
-  terrain = loadShape("HYPERSIMPLE/hypersimple.obj");
-  shader = loadShader("myVertexShader.glsl");
+
 }
 
 
@@ -46,7 +51,9 @@ void grilleSimple(){
 
 
 void draw(){
-  background(100);
+  shader(monProgrammeShader);
+  background(145., 210., 250.);
+  noStroke();
   camera(eyeX, eyeY, eyeZ, eyeX+dir.x, eyeY+dir.y, eyeZ+dir.z, upX, upY, upZ);
   float fov = PI/3.0;
   float cameraZ = (height/2.0) / tan(fov/2.0);
@@ -54,7 +61,7 @@ void draw(){
               cameraZ/100.0, cameraZ*10.0);  
   
   shape(terrain);
-  grilleSimple();
+ // grilleSimple();
   
 }
 
@@ -62,9 +69,9 @@ void draw(){
 void keyPressed(){
     if (key == CODED) {
       if (keyCode == UP) {
-          eyeX += dir.x/10.;
-          eyeY += dir.y/10.;
-          eyeZ += dir.z/10.;
+          eyeX += dir.x/3.;
+          eyeY += dir.y/3.;
+          eyeZ += dir.z/3.;
       } else if (keyCode == DOWN) {
           eyeX -= dir.x/10.;
           eyeY -= dir.y/10.;
