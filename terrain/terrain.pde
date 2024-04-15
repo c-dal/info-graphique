@@ -13,6 +13,8 @@ float minY = -158;
 float maxY = 159;
 float minZ = -202.09592;
 float maxZ =-179.59933;
+float midX = (minX + maxX)/2.;
+float midY = (minY + maxY)/2.;
 float midZ = (minZ + maxZ)/2.;
 
 void setup(){
@@ -22,7 +24,7 @@ void setup(){
   terrain = loadShape("HYPERSIMPLE/hypersimple.obj");
   monProgrammeShader = 
     loadShader("myFragmentShader.glsl",
-               "myVertexShader.glsl"); //2//
+               "myVertexShader.glsl");
 
   eyeY = 0.;
   eyeZ = -188.;
@@ -40,13 +42,13 @@ void setup(){
 
 void grilleSimple(){
   stroke(0);
-  strokeWeight(1);
-  for (float i = minX; i<=maxX; i+=25){
-    for (float j= minY; j<=maxY; j+=25){
-      line(i, minY, midZ, i, maxY, midZ);
-      line(minX, j, midZ, maxX, j, midZ);
-    }
-  }
+  strokeWeight(5);
+  stroke(255, 0, 0);
+  line(2*minX, midY, midZ, 2*maxX, midY, midZ);
+  stroke(0, 255, 0);
+  line(midX, 2*minY, midZ, midX, 2*maxY, midZ);
+  stroke(0, 0, 255);
+  line(midX, midY, 2*minZ, midX, midY, 100);
 }
 
 
@@ -61,8 +63,8 @@ void draw(){
               cameraZ/100.0, cameraZ*10.0);  
   
   shape(terrain);
- // grilleSimple();
-  //myPylone(1, 500, 1000, 0);
+  grilleSimple();
+  myPylone(10, midX, midY, midZ);
   
 }
 

@@ -1,11 +1,16 @@
 void myPylone(int hauteur, float x, float y, float z){
-  int grandeL = hauteur/8;
-  int petiteL = hauteur/30;
-  int hautTriangle = hauteur/20;
-  int petiteH = hauteur - hautTriangle;
+  stroke(0);
+  noFill();
+  pushMatrix();
+  translate(x, y, z);
+  rotateX(PI/2);
+  float grandeL = hauteur/8.;
+  float petiteL = hauteur/30.;
+  float hautTriangle = hauteur/20.;
+  float petiteH = hauteur - hautTriangle;
   
   // La structure du pylône
-  structure(y+hauteur, x+grandeL, x+petiteL, y+petiteH, 0);
+  structure(hauteur, grandeL, petiteL, petiteH);
   
   // Les bras du pylône
   bras(petiteH, grandeL, petiteL);
@@ -19,24 +24,25 @@ void myPylone(int hauteur, float x, float y, float z){
 
   attaches(grandeL, petiteH, hautTriangle, petiteL);
   attaches(-grandeL, petiteH, hautTriangle, petiteL);
-
+  
+  popMatrix();
 }
 
 
-void structure(float hauteur, float grandeL, float petiteL, float petiteH, float z){
+void structure(float hauteur, float grandeL, float petiteL, float petiteH){
   beginShape();
-  vertex(-petiteL, petiteH, z);
-  vertex(-grandeL, 0, z);
-  vertex(grandeL,  0, z);
-  vertex(petiteL, petiteH, z);
-  vertex(-petiteL, petiteH, z);
+  vertex(-petiteL, petiteH);
+  vertex(-grandeL, 0);
+  vertex(grandeL,  0);
+  vertex(petiteL, petiteH);
+  vertex(-petiteL, petiteH);
   endShape();
 
   // Le petit triangle en haut du pylone
   beginShape();
-  vertex(petiteL, petiteH, z);
-  vertex(0, hauteur, z);
-  vertex(-petiteL, petiteH, z);
+  vertex(petiteL, petiteH);
+  vertex(0, hauteur);
+  vertex(-petiteL, petiteH);
   endShape();
 }
 
