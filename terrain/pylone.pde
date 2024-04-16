@@ -165,7 +165,6 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
 PShape MyPylone(float hauteur, float x, float y, float z){
   stroke(0);
   noFill();
-  //pushMatrix();
   translate(x, y, z);
   rotateX(PI/2);
   float grandeL = hauteur/8;
@@ -180,6 +179,5 @@ PShape MyPylone(float hauteur, float x, float y, float z){
   pylone.addChild(attaches(-grandeL, petiteH, hautTriangle, petiteL));
   pylone.addChild(croisillons(grandeL, petiteL, petiteH));
   
-  //popMatrix();
   return pylone;
 }

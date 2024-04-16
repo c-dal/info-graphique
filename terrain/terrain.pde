@@ -68,6 +68,10 @@ void draw(){
   shape(MyPylone(10, midX, midY, midZ));
   popMatrix();
   
+  pushMatrix();
+  shape(MyEolienne(10, midX+20, midY+10, midZ));
+  popMatrix();
+  
 }
 
 
