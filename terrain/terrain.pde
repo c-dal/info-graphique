@@ -64,7 +64,9 @@ void draw(){
   
   shape(terrain);
   grilleSimple();
-  myPylone(10, midX, midY, midZ);
+  pushMatrix();
+  shape(MyPylone(10, midX, midY, midZ));
+  popMatrix();
   
 }
 
