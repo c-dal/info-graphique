@@ -14,6 +14,7 @@ PShape structure(float grandeL, float petiteL, float petiteH){
   return shape;
 }
 
+
 PShape pyramide(float hauteur, float petiteL, float petiteH){
   // Le petit triangle en haut du pylone
   PShape shape = createShape();
@@ -27,6 +28,7 @@ PShape pyramide(float hauteur, float petiteL, float petiteH){
   
   return shape;
 }
+
 
 PShape bras(float petiteH, float grandeL, float petiteL){
   float y3 = 4.*petiteH/5.;
@@ -49,6 +51,7 @@ PShape bras(float petiteH, float grandeL, float petiteL){
   
   return shape;
 }
+
 
 PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL) {
   PShape shape = createShape(GROUP);
@@ -121,6 +124,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   return shape;
 }
 
+
 PShape croisillons(float grandeL, float petiteL, float petiteH) {
 
   float y0 = 0.;
@@ -162,6 +166,7 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
     
   return shape;
 }
+
 
 PShape MyPylone(float hauteur){
   float grandeL = hauteur/8;
