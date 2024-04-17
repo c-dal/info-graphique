@@ -7,26 +7,26 @@ PShape poteau(float hauteur, int cotes, int red, int green, int blue){
   float r = hauteur/10;
   float a = 360./cotes;
   
+  // La base du poteau
   PShape base = createShape();
   base.beginShape();
-  // La base du poteau
   for (int i = 0; i<=cotes; i++){
     base.vertex(cos(radians(i*a))*r, 0, sin(radians(i*a))*r);
   }
   base.endShape();
   
+  // Le haut du poteau
   PShape haut = createShape();
   haut.beginShape();
-  // Le haut du poteau
   for (int i = 0; i<=cotes; i++){
     haut.vertex(cos(radians(i*a))*r, hauteur, sin(radians(i*a))*r);
   }
   haut.endShape();
   
+  // Le tour du poteau
   PShape tour = createShape();
   tour.beginShape(TRIANGLE_STRIP);
   tour.fill(red, green, blue);
-  // Le tour du poteau
   for (int i = 0; i<=cotes; i++){
     tour.vertex(cos(radians(i*a))*r, hauteur, sin(radians(i*a))*r);
     tour.vertex(cos(radians(i*a))*r, 0, sin(radians(i*a))*r);
@@ -65,10 +65,21 @@ PShape rotor(float hauteur){
   return rotor;
 }
 
-PShape MyEolienne(float hauteur, int red, int green, int blue){
+PShape tete(float hauteur, int red, int green, int blue) {
+  PShape tete = createShape(GROUP);
+  
+  tete.addChild(pale(hauteur, red, green, blue));
+  tete.rotateZ(2*PI/3);
+  tete.addChild(pale(hauteur, red, green, blue));
+  
+  return tete;
+}
+
+PShape MyEolienne(float hauteur, int red, int green, int blue) {
   PShape eole = createShape(GROUP); //eole c'est un dieu du vent dans la mythologie grecque ! :)
   
-  eole.addChild(poteau(hauteur, 30, red, green, blue));
-  eole.addChild(pale(hauteur, red, green, blue));
+  //eole.addChild(poteau(hauteur, 30, red, green, blue));
+  //eole.addChild(pale(hauteur, red, green, blue));
+  eole.addChild(tete(hauteur, red, green, blue));
   return eole;
 }
