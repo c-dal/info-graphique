@@ -1,53 +1,82 @@
+
+PShape face(float grandeL, float petiteL, float petiteH) {
+  PShape shape = createShape(GROUP);
+  
+  PShape s = createShape();
+  s.beginShape();
+  s.vertex(-petiteL, petiteH, -petiteL);
+  s.vertex(-grandeL, 0, -grandeL);
+  s.vertex(grandeL,  0, -grandeL);
+  s.vertex(petiteL, petiteH, -petiteL);
+  s.vertex(-petiteL, petiteH, -petiteL);
+  s.endShape();
+  
+  shape.addChild(croisillons(grandeL, petiteL, petiteH));
+  shape.addChild(s);
+  
+  return shape;
+}
+
+
 PShape structure(float grandeL, float petiteL, float petiteH){
+  PShape shape = createShape(GROUP);
+  
+  PShape avant = face(grandeL, petiteL, petiteH);
+  
+  PShape arriere = face(grandeL, petiteL, petiteH);
+  arriere.rotateY(PI);
+  
+  PShape gauche = face(grandeL, petiteL, petiteH);
+  gauche.rotateY(-PI/2);
+  
+  PShape droite = face(grandeL, petiteL, petiteH);
+  droite.rotateY(PI/2);
+    
+  shape.addChild(avant);
+  shape.addChild(arriere);
+  shape.addChild(gauche);
+  shape.addChild(droite);
+  
+  return shape;
+}
+
+
+PShape faceTriangle(float hauteur, float petiteL, float petiteH){
   PShape shape = createShape();
+  
   shape.beginShape();
-  
-  shape.vertex(-petiteL, petiteH, 0);
-  shape.vertex(-grandeL, 0, 0);
-  shape.vertex(grandeL,  0, 0);
-  shape.vertex(petiteL, petiteH, 0);
-  shape.vertex(-petiteL, petiteH, 0);
-  
+  shape.vertex(petiteL, petiteH, petiteL);
+  shape.vertex(0, hauteur, 0);
+  shape.vertex(-petiteL, petiteH, petiteL);
   shape.endShape();
   
   return shape;
 }
+
 
 PShape pyramide(float hauteur, float petiteL, float petiteH){
   // Le petit triangle en haut du pylone
-  PShape shape = createShape();
-  shape.beginShape();
+  PShape shape = createShape(GROUP);
   
-  shape.vertex(petiteL, petiteH);
-  shape.vertex(0, hauteur);
-  shape.vertex(-petiteL, petiteH);
+  PShape avant = faceTriangle(hauteur, petiteL, petiteH);
   
-  shape.endShape();
+  PShape arriere = faceTriangle(hauteur, petiteL, petiteH);
+  arriere.rotateY(PI);
+  
+  PShape gauche = faceTriangle(hauteur, petiteL, petiteH);
+  gauche.rotateY(-PI/2);
+  
+  PShape droite = faceTriangle(hauteur, petiteL, petiteH);
+  droite.rotateY(PI/2);
+  
+  shape.addChild(avant);
+  shape.addChild(arriere);
+  shape.addChild(gauche);
+  shape.addChild(droite);
   
   return shape;
 }
 
-PShape bras(float petiteH, float grandeL, float petiteL){
-  float y3 = 4.*petiteH/5.;
-  float hypothenuse = sqrt(pow(petiteH,2) + pow(grandeL, 2));
-  float x3 = grandeL * (hypothenuse-y3)/hypothenuse + 3.*petiteL/4.;
-  
-  // La barre horizontale et les bras en haut du pylône
-  PShape shape = createShape();
-  shape.beginShape();
-  
-  shape.vertex(-3*grandeL, petiteH);
-  shape.vertex(3*grandeL, petiteH);
-  shape.vertex(3.*grandeL/2., petiteH);
-  shape.vertex(x3, y3);
-  shape.vertex(3.*grandeL/2., petiteH);
-  shape.vertex(-3.*grandeL/2., petiteH);
-  shape.vertex(-x3, y3);
-  
-  shape.endShape();
-  
-  return shape;
-}
 
 PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL) {
   PShape shape = createShape(GROUP);
@@ -120,6 +149,66 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   return shape;
 }
 
+
+PShape bras(float hauteur, float petiteH, float grandeL, float petiteL){
+  float y3 = 4.*petiteH/5.;
+  float hypothenuse = sqrt(pow(petiteH,2) + pow(grandeL, 2));
+  float x3 = grandeL * (hypothenuse-y3)/hypothenuse + 3.*petiteL/4.;
+  
+  PShape bras = createShape(GROUP);
+  
+  // La première barre en métal diagonale
+  PShape s1 = createShape();
+  s1.beginShape();
+  s1.vertex(x3, y3, -x3);
+  s1.vertex(3.*grandeL/2., petiteH);
+  s1.vertex(x3, y3, -x3);
+  s1.endShape();
+  
+  // La deuxième barre en métal diagonale
+  PShape s2 = createShape();
+  s2.beginShape();
+  s2.vertex(x3, y3, x3);
+  s2.vertex(3.*grandeL/2., petiteH);
+  s2.vertex(x3, y3, x3);
+  s2.endShape();
+  
+  // Le bras horizontal sur lequel on pose les attaches
+  PShape horz = createShape();
+  horz.beginShape();
+  horz.vertex(0, petiteH, 0);
+  horz.vertex(3*grandeL, petiteH, 0);
+  horz.vertex(0, petiteH, 0);
+  horz.endShape();
+  
+  bras.addChild(s1);
+  bras.addChild(s2);
+  bras.addChild(horz);
+  bras.addChild(attaches(grandeL, petiteH, hauteur/20., petiteL));
+
+  return bras;
+}
+
+
+PShape deuxBras(float hauteur, float petiteH, float grandeL, float petiteL){
+  float y3 = 4.*petiteH/5.;
+  float hypothenuse = sqrt(pow(petiteH,2) + pow(grandeL, 2));
+  float x3 = grandeL * (hypothenuse-y3)/hypothenuse + 3.*petiteL/4.;
+  
+  // La barre horizontale et les bras en haut du pylône
+  PShape shape = createShape(GROUP);
+  
+  PShape droite = bras(hauteur, petiteH, grandeL, petiteL);
+  PShape gauche = bras(hauteur, petiteH, grandeL, petiteL);
+  gauche.rotateY(PI);
+  
+  shape.addChild(droite);
+  shape.addChild(gauche);
+  
+  return shape;
+}
+
+
 PShape croisillons(float grandeL, float petiteL, float petiteH) {
 
   float y0 = 0.;
@@ -140,20 +229,20 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
   
   PShape s1 = createShape();
   s1.beginShape();
-  s1.vertex(-x0, y0);
-  s1.vertex(x1, y1);
-  s1.vertex(-x2, y2);
-  s1.vertex(x3, y3);
-  s1.vertex(-x4, y4);
+  s1.vertex(-x0, y0, -x0);
+  s1.vertex(x1, y1, -x1);
+  s1.vertex(-x2, y2, -x2);
+  s1.vertex(x3, y3, -x3);
+  s1.vertex(-x4, y4, -x4);
   s1.endShape();
   
   PShape s2 = createShape();
   s2.beginShape();
-  s2.vertex(x4, y4);
-  s2.vertex(-x3, y3);
-  s2.vertex(x2, y2);
-  s2.vertex(-x1, y1);
-  s2.vertex(x0, 0);
+  s2.vertex(x4, y4, -x4);
+  s2.vertex(-x3, y3, -x3);
+  s2.vertex(x2, y2, -x2);
+  s2.vertex(-x1, y1, -x1);
+  s2.vertex(x0, 0, -x0);
   s2.endShape();
   
   shape.addChild(s1);
@@ -162,11 +251,8 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
   return shape;
 }
 
-PShape MyPylone(float hauteur, float x, float y, float z){
-  stroke(0);
-  noFill();
-  translate(x, y, z);
-  rotateX(PI/2);
+
+PShape Pylone(float hauteur){
   float grandeL = hauteur/8;
   float petiteL = hauteur/30;
   float hautTriangle = hauteur/20;
@@ -174,10 +260,18 @@ PShape MyPylone(float hauteur, float x, float y, float z){
   
   PShape pylone = createShape(GROUP);
   pylone.addChild(structure(grandeL, petiteL, petiteH));
-  pylone.addChild(bras(petiteH, grandeL, petiteL));
-  pylone.addChild(attaches(grandeL, petiteH, hautTriangle, petiteL));
-  pylone.addChild(attaches(-grandeL, petiteH, hautTriangle, petiteL));
+  pylone.addChild(pyramide(hauteur, petiteL, petiteH));
+  pylone.addChild(deuxBras(hauteur, petiteH, grandeL, petiteL));
   pylone.addChild(croisillons(grandeL, petiteL, petiteH));
   
   return pylone;
+}
+
+
+PShape MyPylone(float hauteur, float x, float y, float z){
+  stroke(0);
+  noFill();
+  translate(x, y, z);
+  rotateX(PI/2);
+  return Pylone(hauteur);
 }

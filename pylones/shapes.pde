@@ -27,7 +27,6 @@ void draw(){
   background(200);
   translate(width/2, 3*height/4);
   rotateX(PI);
-  //rotateY(PI/4);
   //grilleSimple();
   color fill = color(100);
   color stroke = color(0);
@@ -35,6 +34,6 @@ void draw(){
   stroke(stroke);
   noFill();
   
-  shape(MyPylone(300));
-  //shape(MyEolienne(300, fill, stroke));
+  //shape(MyPylone(300));
+  shape(MyEolienne(300, fill, stroke));
 }
