@@ -18,5 +18,5 @@ void draw(){
   translate(width/2, 3*height/4);
   rotateX(PI);
   //shape(MyPylone(300));
-  shape(MyEolienne(300));
+  shape(MyEolienne(300, 0, 0, 0));
 }
