@@ -1,4 +1,5 @@
 PShape poteau(float hauteur, int cotes, int red, int green, int blue){
+  rotateX(-PI/4);
   PShape poteau = createShape(GROUP);
   fill((red+20)%255, (green+20)%255, (blue+20)%255);
   stroke(red, green, blue);
