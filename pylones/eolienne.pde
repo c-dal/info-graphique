@@ -102,8 +102,11 @@ PShape tete(float hauteur, color fill, color stroke) {
   PShape cone = cone(petitR, petitR, 0, fill, stroke);
   cone.rotateX(-PI/2);
   tete.addChild(cone);
+  
+  tete.rotateZ(frameCount/(15.0));
 
   tete.translate(0, hauteur, -grandR);
+  
   
   return tete;
 }

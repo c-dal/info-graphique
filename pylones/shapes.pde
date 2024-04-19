@@ -25,7 +25,7 @@ void grilleSimple(){
 
 void draw(){
   background(200);
-  translate(width/2, 3*height/4);
+  translate(width/2, 3*height/4+100);
   rotateX(PI);
   //grilleSimple();
   color fill = color(100);
