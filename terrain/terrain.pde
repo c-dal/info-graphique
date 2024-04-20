@@ -55,22 +55,23 @@ void grilleSimple(){
 void draw(){
   shader(monProgrammeShader);
   background(145., 210., 250.);
-  noStroke();
+  //noStroke();
   camera(eyeX, eyeY, eyeZ, eyeX+dir.x, eyeY+dir.y, eyeZ+dir.z, upX, upY, upZ);
   float fov = PI/3.0;
   float cameraZ = (height/2.0) / tan(fov/2.0);
   perspective(fov, float(width)/float(height), 
               cameraZ/100.0, cameraZ*10.0);  
-  
   shape(terrain);
   grilleSimple();
   
   pushMatrix();
-  shape(MyPylone(10, midX, midY, midZ));
+  shape(Eolienne(25., midX+20, midY+10, midZ));
   popMatrix();
   
-  shape(MyEolienne(10, midX+20, midY+10, midZ));
-  
+  pushMatrix();
+  shape(Pylone(10, midX, midY, midZ));
+  popMatrix();
+
 }
 
 

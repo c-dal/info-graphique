@@ -252,7 +252,7 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
 }
 
 
-PShape Pylone(float hauteur){
+PShape MyPylone(float hauteur){
   float grandeL = hauteur/8;
   float petiteL = hauteur/30;
   float hautTriangle = hauteur/20;
@@ -268,10 +268,10 @@ PShape Pylone(float hauteur){
 }
 
 
-PShape MyPylone(float hauteur, float x, float y, float z){
+PShape Pylone(float hauteur, float x, float y, float z){
   stroke(0);
   noFill();
   translate(x, y, z);
   rotateX(PI/2);
-  return Pylone(hauteur);
+  return MyPylone(hauteur);
 }

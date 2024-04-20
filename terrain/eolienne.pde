@@ -1,6 +1,6 @@
 
 PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke){
-  int nbCotes = int(max(rayonB, rayonH));
+  int nbCotes = 30;
   float a = 360./nbCotes;
   
   PShape cone = createShape(GROUP);
@@ -57,11 +57,11 @@ PShape pale(float hauteur, float petitR, color fill, color stroke){
   pale.fill(fill);
   pale.stroke(stroke);
   
-  pale.vertex(0, petitR);
-  pale.vertex(10., petitR);
-  pale.vertex(0, petitR + hauteur/2);
-  pale.vertex(-10., petitR);
-  pale.vertex(0, petitR);
+  pale.vertex(0, petitR, 0);
+  pale.vertex(hauteur/3., petitR, 0);
+  pale.vertex(0, petitR + hauteur/2, 0);
+  pale.vertex(-hauteur/3., petitR, 0);
+  pale.vertex(0, petitR, 0);
   
   pale.endShape();
   
@@ -82,11 +82,11 @@ PShape tete(float hauteur, color fill, color stroke) {
   float petitR = grandR/2.;
   
   PShape pale1 = pale(hauteur, petitR, fill, stroke);
-  pale1.translate(0, -petitR/2.);
+  pale1.translate(0, -petitR/2., 0);
   tete.addChild(pale1);
   
   PShape pale2 = pale(hauteur, petitR, fill, stroke);
-  pale2.translate(0, -petitR/2.);
+  pale2.translate(0, -petitR/2., 0);
   pale2.rotateZ(2*PI/3);
   tete.addChild(pale2);
   
@@ -102,14 +102,17 @@ PShape tete(float hauteur, color fill, color stroke) {
   PShape cone = cone(petitR, petitR, 0, fill, stroke);
   cone.rotateX(-PI/2);
   tete.addChild(cone);
+  
+  tete.rotateZ(frameCount/(15.0));
 
   tete.translate(0, hauteur, -grandR);
+  
   
   return tete;
 }
 
 
-PShape Eolienne(float hauteur, color fill, color stroke) {
+PShape MyEolienne(float hauteur, color fill, color stroke) {
   PShape eole = createShape(GROUP); //eole c'est un dieu du vent dans la mythologie grecque ! :)
   
   eole.addChild(poteau(hauteur, fill, stroke));
@@ -119,12 +122,13 @@ PShape Eolienne(float hauteur, color fill, color stroke) {
 }
 
 
-PShape MyEolienne(float hauteur, float x, float y, float z){
-  strokeWeight(1);
-  //noFill();
-  translate(x, y, z);
-  rotateX(PI/2);
-  color fill = color(100);
+PShape Eolienne(float hauteur, float x, float y, float z){
+  color fill = color(255);
   color stroke = color(0);
-  return Eolienne(hauteur, fill, stroke);
+  strokeWeight(1);
+  PShape e = MyEolienne(hauteur, fill, stroke);
+  e.rotateX(PI/2);
+  e.translate(x, y, z);
+
+  return e;
 }
