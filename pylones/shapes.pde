@@ -24,7 +24,8 @@ void grilleSimple(){
 
 
 void draw(){
-  background(200);
+  
+  background(250);
   translate(width/2, 3*height/4+100);
   rotateX(PI);
   //grilleSimple();
@@ -35,5 +36,5 @@ void draw(){
   noFill();
   
   //shape(MyPylone(300));
-  shape(MyEolienne(300, fill, stroke));
+  //shape(MyEolienne(300, fill, stroke));
 }

@@ -58,9 +58,10 @@ PShape pale(float hauteur, float petitR, color fill, color stroke){
   pale.stroke(stroke);
   
   pale.vertex(0, petitR);
-  pale.vertex(10., petitR);
+  pale.vertex(hauteur/30., petitR);
   pale.vertex(0, petitR + hauteur/2);
-  pale.vertex(-10., petitR);
+  pale.vertex(-hauteur/30., petitR);
+  println(hauteur);
   pale.vertex(0, petitR);
   
   pale.endShape();

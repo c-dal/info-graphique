@@ -269,6 +269,7 @@ PShape MyPylone(float hauteur){
 
 
 PShape Pylone(float hauteur, float x, float y, float z){
+  PShape p = MyPylone(hauteur);
   stroke(0);
   noFill();
   translate(x, y, z);

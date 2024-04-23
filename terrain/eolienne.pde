@@ -5,6 +5,18 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   
   PShape cone = createShape(GROUP);
   
+  
+  // Le tour du cylindre
+  PShape tour = createShape();
+  tour.beginShape(TRIANGLE_STRIP);
+  tour.fill(fill);
+  tour.stroke(stroke);
+  for (int i = 0; i<=nbCotes; i++){
+    tour.vertex(cos(radians(i*a))*rayonH, hauteur, sin(radians(i*a))*rayonH);
+    tour.vertex(cos(radians(i*a))*rayonB, 0, sin(radians(i*a))*rayonB);
+  }
+  tour.endShape();
+  
   // La base du cylindre
   PShape base = createShape();
   base.beginShape();
@@ -25,17 +37,6 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   }
   haut.endShape();
   
-  // Le tour du cylindre
-  PShape tour = createShape();
-  tour.beginShape(TRIANGLE_STRIP);
-  tour.fill(fill);
-  tour.stroke(stroke);
-  for (int i = 0; i<=nbCotes; i++){
-    tour.vertex(cos(radians(i*a))*rayonH, hauteur, sin(radians(i*a))*rayonH);
-    tour.vertex(cos(radians(i*a))*rayonB, 0, sin(radians(i*a))*rayonB);
-  }
-  tour.endShape();
-  
   cone.addChild(base);
   cone.addChild(haut);
   cone.addChild(tour);
@@ -45,7 +46,7 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
 
 
 PShape poteau(float hauteur, color fill, color stroke){
-  return cone(hauteur, hauteur/20., hauteur/20., fill, stroke);
+  return cone(hauteur, hauteur/30., hauteur/30., fill, stroke);
 }
 
 
@@ -58,9 +59,9 @@ PShape pale(float hauteur, float petitR, color fill, color stroke){
   pale.stroke(stroke);
   
   pale.vertex(0, petitR, 0);
-  pale.vertex(hauteur/3., petitR, 0);
+  pale.vertex(hauteur/30., petitR, 0);
   pale.vertex(0, petitR + hauteur/2, 0);
-  pale.vertex(-hauteur/3., petitR, 0);
+  pale.vertex(-hauteur/30., petitR, 0);
   pale.vertex(0, petitR, 0);
   
   pale.endShape();
@@ -79,7 +80,7 @@ PShape rotor(float hauteur, float rayon, color fill, color stroke){
 PShape tete(float hauteur, color fill, color stroke) {
   PShape tete = createShape(GROUP);
   float grandR = hauteur/10.;
-  float petitR = grandR/2.;
+  float petitR = grandR/3.;
   
   PShape pale1 = pale(hauteur, petitR, fill, stroke);
   pale1.translate(0, -petitR/2., 0);
@@ -103,7 +104,7 @@ PShape tete(float hauteur, color fill, color stroke) {
   cone.rotateX(-PI/2);
   tete.addChild(cone);
   
-  tete.rotateZ(frameCount/(15.0));
+  tete.rotateZ(frameCount/(20.0));
 
   tete.translate(0, hauteur, -grandR);
   
@@ -123,8 +124,8 @@ PShape MyEolienne(float hauteur, color fill, color stroke) {
 
 
 PShape Eolienne(float hauteur, float x, float y, float z){
-  color fill = color(255);
-  color stroke = color(0);
+  color fill = color(230);
+  color stroke = color(0, 8);
   strokeWeight(1);
   PShape e = MyEolienne(hauteur, fill, stroke);
   e.rotateX(PI/2);
