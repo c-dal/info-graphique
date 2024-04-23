@@ -8,3 +8,11 @@ PShape fil(float xd, float yd, float xa, float ya){
 
   return fil;
 }
+
+
+PShape filAttache(float xd, float yd, float xa, float ya, float h) {
+  PShape fil = fil(xd, yd, xa, ya);
+  float h2 = h/20;
+  fil.translate(0, 19*h2 + 2*h2, 0);
+  return fil;
+}

@@ -34,14 +34,16 @@ void draw(){
   stroke(stroke);
   noFill();
   
-  //shape(MyPylone(300));
+  shape(MyPylone(100));
   //shape(MyEolienne(300, fill, stroke));
-  
+  shape(filAttache(0, 0, 100, 0, 100));
+  /*
   PShape f1 = fil(0, 50, 100, 50);
   f1.setStroke(color(255,0,0));
   shape(f1);
   
   PShape f2 = fil(0, 200, 50, 200);
   f2.setStroke(color(0,255,0));
-  shape(f2);  
+  shape(f2);
+  */
 }

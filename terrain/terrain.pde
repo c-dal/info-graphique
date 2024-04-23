@@ -110,9 +110,9 @@ void draw(){
   noFill();
   stroke(0);
   strokeWeight(1);
-    
-  eolienne = MyEolienne(10, fill, stroke);
-  pylone = MyPylone(3);
+  float hauteur = 3;
+  eolienne = MyEolienne(hauteur, fill, stroke);
+  pylone = MyPylone(hauteur);
   pylone.rotateX(PI/2);
   
   float xd = 20;
@@ -127,7 +127,7 @@ void draw(){
     translate(xd+p*ecartX, yd-p*ecartY, tabZ[p]);
     shape(pylone);
     if (p>=1) {
-        shape(fil(xd+(p-1)*ecartX, yd-(p-1)*ecartY, xd+p*ecartX, yd-p*ecartY));
+      shape(filAttache(0, 0, 0, -ecartX, ecartY, -tabZ[p-1], hauteur));
     }
     popMatrix();
   }
