@@ -22,7 +22,6 @@ void grilleSimple(){
   line(0, 0, -100, 0, 0, 100);
 }
 
-
 void draw(){
   
   background(250);
@@ -37,4 +36,12 @@ void draw(){
   
   //shape(MyPylone(300));
   //shape(MyEolienne(300, fill, stroke));
+  
+  PShape f1 = fil(0, 50, 100, 50);
+  f1.setStroke(color(255,0,0));
+  shape(f1);
+  
+  PShape f2 = fil(0, 200, 50, 200);
+  f2.setStroke(color(0,255,0));
+  shape(f2);  
 }

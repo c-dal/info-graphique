@@ -1,6 +1,12 @@
-PShape terrain;
 PVector dir;
 PShader monProgrammeShader;
+
+PShape terrain;
+PShape eolienne;
+PShape pylone;
+
+int nbPylones = 15;
+float[] tabZ;
 
 float eyeX = 0;
 float eyeY, eyeZ;
@@ -36,7 +42,7 @@ void setup(){
   upY = 0;
   upZ = -1;
   
-
+  tabZ = trouveTousZ(nbPylones, 20, 100, 40, -115);
 }
 
 
@@ -52,6 +58,41 @@ void grilleSimple(){
 }
 
 
+float trouveZ(float x, float y) {
+  float minDist = 1000;
+  float minZ = -195;
+  for (int i = 0; i < terrain.getChildCount(); i++) {
+    for (int j = 0; j < terrain.getChild(i).getVertexCount(); j++) {
+      PVector v = terrain.getChild(i).getVertex(j);
+      float dist = dist(x, y, v.x, v.y);
+      if (dist < minDist) {
+        minDist = dist;
+        minZ = v.z;
+      }
+    }
+  }
+  return minZ;
+}
+
+
+float[] trouveTousZ(int N, float xd, float yd, float xa, float ya) {
+  float distTot = dist(xd, yd, xa, ya);
+  float ecartX = abs(xd-xa)/nbPylones;
+  float ecartY = abs(yd-ya)/nbPylones;
+  
+  float[] tabZ = new float[N];
+
+  for (int k = 0; k < nbPylones; k++) {
+    float x = k*ecartX;
+    float y = -k*ecartY;
+    float z = trouveZ(xd+x, yd+y);
+    tabZ[k] = z;
+  }
+  
+  return tabZ;
+}
+
+
 void draw(){
   shader(monProgrammeShader);
   background(145., 210., 250.);
@@ -64,13 +105,32 @@ void draw(){
   resetShader();
   grilleSimple();
   
-  pushMatrix();
-  shape(Eolienne(10, midX+20, midY+10, midZ));
-  popMatrix();
+  color fill = color(230);
+  color stroke = color(0, 8);
+  noFill();
+  stroke(0);
+  strokeWeight(1);
+    
+  eolienne = MyEolienne(10, fill, stroke);
+  pylone = MyPylone(3);
+  pylone.rotateX(PI/2);
   
-  pushMatrix();
-  shape(Pylone(10, midX, midY, midZ));
-  popMatrix();
+  float xd = 20;
+  float yd = 100;
+  float xa = 40;
+  float ya = -115;
+  float ecartX = abs(xd-xa)/nbPylones;
+  float ecartY = abs(yd-ya)/nbPylones;
+  
+  for (int p = 0; p < nbPylones; p++) {
+    pushMatrix();
+    translate(xd+p*ecartX, yd-p*ecartY, tabZ[p]);
+    shape(pylone);
+    if (p>=1) {
+        shape(fil(xd+(p-1)*ecartX, yd-(p-1)*ecartY, xd+p*ecartX, yd-p*ecartY));
+    }
+    popMatrix();
+  }
 
 }
 

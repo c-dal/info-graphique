@@ -1,6 +1,10 @@
 PShape fil(float xd, float yd, float xa, float ya){
+  float dist = dist(xa, ya, xd, yd);
   PShape fil = createShape();
-  float longueur = dist(xd, yd, xa, ya);
-  // Faire une courbe de bézier qui plus le fil est long, plus il tire vers le bas
+  fil.beginShape();
+  fil.vertex(xd, yd);
+  fil.bezierVertex((xd+xa)/2., (ya+yd)/2.-sq(dist/100)*5, (xd+xa)/2., (ya+yd)/2.-sq(dist/100)*5, xa, ya);
+  fil.endShape();
+
   return fil;
 }

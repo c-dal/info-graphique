@@ -46,7 +46,7 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
 
 
 PShape poteau(float hauteur, color fill, color stroke){
-  return cone(hauteur, hauteur/30., hauteur/30., fill, stroke);
+  return cone(hauteur, hauteur/20., hauteur/20., fill, stroke);
 }
 
 
@@ -59,9 +59,9 @@ PShape pale(float hauteur, float petitR, color fill, color stroke){
   pale.stroke(stroke);
   
   pale.vertex(0, petitR, 0);
-  pale.vertex(hauteur/30., petitR, 0);
+  pale.vertex(hauteur/25., petitR, 0);
   pale.vertex(0, petitR + hauteur/2, 0);
-  pale.vertex(-hauteur/30., petitR, 0);
+  pale.vertex(-hauteur/25., petitR, 0);
   pale.vertex(0, petitR, 0);
   
   pale.endShape();
@@ -80,7 +80,7 @@ PShape rotor(float hauteur, float rayon, color fill, color stroke){
 PShape tete(float hauteur, color fill, color stroke) {
   PShape tete = createShape(GROUP);
   float grandR = hauteur/10.;
-  float petitR = grandR/3.;
+  float petitR = grandR/2.;
   
   PShape pale1 = pale(hauteur, petitR, fill, stroke);
   pale1.translate(0, -petitR/2., 0);
@@ -120,16 +120,4 @@ PShape MyEolienne(float hauteur, color fill, color stroke) {
   eole.addChild(tete(hauteur, fill, stroke));
 
   return eole;
-}
-
-
-PShape Eolienne(float hauteur, float x, float y, float z){
-  color fill = color(230);
-  color stroke = color(0, 8);
-  strokeWeight(1);
-  PShape e = MyEolienne(hauteur, fill, stroke);
-  e.rotateX(PI/2);
-  e.translate(x, y, z);
-
-  return e;
 }

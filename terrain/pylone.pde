@@ -55,7 +55,7 @@ PShape faceTriangle(float hauteur, float petiteL, float petiteH){
 
 
 PShape pyramide(float hauteur, float petiteL, float petiteH){
-  // Le petit triangle en haut du pylone
+  // La petite pyramide en haut du pylone
   PShape shape = createShape(GROUP);
   
   PShape avant = faceTriangle(hauteur, petiteL, petiteH);
@@ -265,14 +265,4 @@ PShape MyPylone(float hauteur){
   pylone.addChild(croisillons(grandeL, petiteL, petiteH));
   
   return pylone;
-}
-
-
-PShape Pylone(float hauteur, float x, float y, float z){
-  PShape p = MyPylone(hauteur);
-  stroke(0);
-  noFill();
-  translate(x, y, z);
-  rotateX(PI/2);
-  return MyPylone(hauteur);
 }
