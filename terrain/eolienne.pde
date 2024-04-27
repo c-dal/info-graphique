@@ -5,7 +5,6 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   
   PShape cone = createShape(GROUP);
   
-  
   // Le tour du cylindre
   PShape tour = createShape();
   tour.beginShape(TRIANGLE_STRIP);
@@ -107,7 +106,6 @@ PShape tete(float hauteur, color fill, color stroke) {
   tete.rotateZ(frameCount/(20.0));
 
   tete.translate(0, hauteur, -grandR);
-  
   
   return tete;
 }
