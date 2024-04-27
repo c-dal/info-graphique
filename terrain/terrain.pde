@@ -23,6 +23,9 @@ float midX = (minX + maxX)/2.;
 float midY = (minY + maxY)/2.;
 float midZ = (minZ + maxZ)/2.;
 
+boolean affichePylones = false;
+boolean afficheEoliennes = false;
+
 void setup(){
   size(1000, 800, P3D);
   background(100);
@@ -93,6 +96,38 @@ float[] trouveTousZ(int N, float xd, float yd, float xa, float ya) {
 }
 
 
+float[][] trouveCollines() {
+  // Pour pouvoir placer les éoliennes en haut des plus hautes collines (donc dans la neige haha)
+  // Eventuellement rajouter un paramètre pour savoir le nombre d'éoliennes qu'on veut placer
+  float[][] maxHaut = new float[3][3];
+  for (int l = 0; l<maxHaut.length; l++) {
+    for (int c = 0; c<maxHaut[l].length; c++) {
+      maxHaut[l][c] = -500;
+    }
+  }
+    
+  for (int i = 0; i < terrain.getChildCount(); i++) {
+    for (int j = 0; j < terrain.getChild(i).getVertexCount(); j++) {
+      PVector v = terrain.getChild(i).getVertex(j);
+      if (v.z > maxHaut[0][2]) {
+        maxHaut[0][2] = v.z;
+        maxHaut[0][0] = v.x;
+        maxHaut[0][1] = v.y;
+      } else if (v.z > maxHaut[1][2]) {
+        maxHaut[1][2] = v.z;
+        maxHaut[1][0] = v.x;
+        maxHaut[1][1] = v.y;
+      } else if (v.z > maxHaut[2][2]) {
+        maxHaut[2][2] = v.z;
+        maxHaut[1][0] = v.x;
+        maxHaut[1][1] = v.y;
+      }
+    }
+  }
+  return maxHaut;
+}
+
+
 void draw(){
   shader(monProgrammeShader);
   background(145., 210., 250.);
@@ -122,14 +157,23 @@ void draw(){
   float ecartX = abs(xd-xa)/nbPylones;
   float ecartY = abs(yd-ya)/nbPylones;
   
-  for (int p = 0; p < nbPylones; p++) {
-    pushMatrix();
-    translate(xd+p*ecartX, yd-p*ecartY, tabZ[p]);
-    shape(pylone);
-    if (p>=1) {
-      shape(filAttache(0, 0, 0, -ecartX, ecartY, -tabZ[p-1], hauteur));
+  if (affichePylones) {
+    for (int p = 0; p < nbPylones; p++) {
+      pushMatrix();
+      translate(xd+p*ecartX, yd-p*ecartY, tabZ[p]);
+      shape(pylone);
+      if (p >= 1) {
+        shape(filAttache(0, 0, 0, ecartX, -ecartY, -tabZ[p-1], hauteur));
+      }
+      popMatrix();
     }
-    popMatrix();
+  }
+  
+  if (afficheEoliennes) {
+    float[][] pos = trouveCollines();
+    // Faire une boucle for pour placer les éoliennes (avec des translates comme pour 
+    //    les pylones, mais adapté car cette fois on a la position exacte et pas 
+    //    l'écart entre chaque objet !!)
   }
 
 }
@@ -150,5 +194,11 @@ void keyPressed(){
       } else if (keyCode == LEFT) {
           dir.rotate(-PI/50.);
       }
-    } 
+    } else {
+      if (key == 'p' || key == 'P') {
+        affichePylones = !affichePylones;
+      } else if (key == 'e' || key == 'E') {
+        afficheEoliennes = !afficheEoliennes;
+      }
+    }
 }
