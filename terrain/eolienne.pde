@@ -1,9 +1,16 @@
 
 PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke){
+  /**
+  * hauteur : float; hauteur du cône
+  * rayonB : float; rayon pour la base du cône
+  * rayonH : float; rayon pour le haut du cône (le même que rayonB si on veut un cylindre)
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage du cône
+  * Renvoie un PShape en forme de cône selon les paramètres donnés
+  **/
   int nbCotes = 30;
   float a = 360./nbCotes;
   
-  PShape cone = createShape(GROUP);
+  PShape cylindre = createShape(GROUP);
   
   // Le tour du cylindre
   PShape tour = createShape();
@@ -16,7 +23,7 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   }
   tour.endShape();
   
-  // La base du cylindre
+  // La base du cone
   PShape base = createShape();
   base.beginShape();
   base.fill(fill);
@@ -26,7 +33,7 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   }
   base.endShape();
   
-  // Le haut du cylindre
+  // Le haut du cone
   PShape haut = createShape();
   haut.beginShape();
   haut.fill(fill);
@@ -36,20 +43,31 @@ PShape cone(float hauteur, float rayonB, float rayonH, color fill, color stroke)
   }
   haut.endShape();
   
-  cone.addChild(base);
-  cone.addChild(haut);
-  cone.addChild(tour);
+  cylindre.addChild(base);
+  cylindre.addChild(haut);
+  cylindre.addChild(tour);
   
-  return cone;
+  return cylindre;
 }
 
 
 PShape poteau(float hauteur, color fill, color stroke){
+  /**
+  * hauteur : float; hauteur du poteau
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage du poteau
+  * Renvoie un PShape en forme de cylindre selon les paramètres donnés, le rayon du cylindre est proportionnel à sa hauteur
+  **/
   return cone(hauteur, hauteur/20., hauteur/20., fill, stroke);
 }
 
 
 PShape pale(float hauteur, float petitR, color fill, color stroke){
+  /**
+  * hauteur : float; hauteur de l'éolienne à laquelle sera rattachée la pale
+  * petitR : float; Rayon du rotor de l'éolienne, pour le décalage des pales par rapport au centre
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage des pales
+  * Renvoie un PShape en forme de pale selon les paramètres donnés
+  **/
   PShape pale = createShape();
 
   pale.beginShape(TRIANGLE_STRIP);
@@ -70,6 +88,12 @@ PShape pale(float hauteur, float petitR, color fill, color stroke){
 
 
 PShape rotor(float hauteur, float rayon, color fill, color stroke){
+  /**
+  * hauteur : float; hauteur de l'éolienne à laquelle sera rattaché le rotor
+  * rayon : float; rayon du rotor
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage du rotor
+  * Renvoie un PShape en forme de cylindre selon les paramètres donnés, la hauteur du rotor est proportionnelle à celle de l'éolienne
+  **/
   PShape cylindre = cone(hauteur, rayon, rayon, fill, stroke);
 
   return cylindre;
@@ -77,6 +101,11 @@ PShape rotor(float hauteur, float rayon, color fill, color stroke){
 
 
 PShape tete(float hauteur, color fill, color stroke) {
+  /**
+  * hauteur : float; hauteur de l'éolienne à laquelle sera rattaché la tête
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage de la tête
+  * Renvoie un PShape contenant le rotor, les 3 pales, et un cône 'retenant' les pales
+  **/
   PShape tete = createShape(GROUP);
   float grandR = hauteur/10.;
   float petitR = grandR/2.;
@@ -112,6 +141,11 @@ PShape tete(float hauteur, color fill, color stroke) {
 
 
 PShape MyEolienne(float hauteur, color fill, color stroke) {
+  /**
+  * hauteur : float; hauteur de l'éolienne
+  * fill, stroke : color; couleurs souhaitée pour le trait et le remplissage de l'éolienne
+  * Renvoie un PShape qui regroupe le poteau et la tête de l'éolienne
+  **/
   PShape eole = createShape(GROUP); //eole c'est un dieu du vent dans la mythologie grecque ! :)
   
   eole.addChild(poteau(hauteur, fill, stroke));

@@ -1,5 +1,8 @@
 
 void grilleSimple(){
+  /**
+  * Dessine 3 axes (x, y, z)
+  **/
   stroke(0);
   strokeWeight(5);
   stroke(255, 0, 0);
@@ -12,7 +15,12 @@ void grilleSimple(){
 
 
 void affichePylones(float xd, float yd, float ecartX, float ecartY, float hauteur) {
-  //Fonction pour dessiner les pylones et les fils qui les relient
+  /**
+  * xd, yd : float; point de départ des pylones
+  * ecartX : float; distance en x entre 2 pylones
+  * ecartY : float; distance en y entre 2 pylones
+  * Affiche nbPylones (variable globale) pylones à partir de (xd,yd) et affiche les fils qui les relient
+  **/
   float grandeL = hauteur/8;
   float hautT = hauteur/20;
   for (int p = 0; p < nbPylones; p++) {
@@ -68,7 +76,10 @@ void affichePylones(float xd, float yd, float ecartX, float ecartY, float hauteu
 
 
 void afficheEolienne(float x, float y) {
-  //Fonction pour dessiner les eoliennes aux coordonnées souhaitées
+  /**
+  * x, y : float; coordonnées pour le placement de l'éolienne
+  * Affiche l'éolienne aux coordonnées souhaitées en trouvant la bonne altitude à laquelle la dessiner
+  **/
   translate(x, y, trouveZ(x, y));
   strokeWeight(2);
   shape(eolienne);

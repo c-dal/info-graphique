@@ -49,6 +49,11 @@ void setup(){
 
 
 float trouveZ(float x, float y) {
+  /**
+  * x : float; position en x du point à évaluer
+  * y : float; position en y du point à évaluer
+  * Renvoie le z du terrain le plus proche du point (x,y)
+  **/
   float minDist = 1000;
   float minZ = -195;
   for (int i = 0; i < terrain.getChildCount(); i++) {
@@ -67,6 +72,14 @@ float trouveZ(float x, float y) {
 
 
 float[] trouveTousZ(int N, float xd, float yd, float xa, float ya) {
+  /**
+  * N : int; Nombre de points à évaluer
+  * xd : float; position en x du premier point à évaluer
+  * yd : float; position en y du premier point à évaluer
+  * xa : float; position en x du dernier point à évaluer
+  * ya : float; position en y du dernier point à évaluer
+  * Renvoie un tableau contenant dans l'ordre des points leurs positions en z
+  **/
   float distTot = dist(xd, yd, xa, ya);
   float ecartX = abs(xd-xa)/nbPylones;
   float ecartY = abs(yd-ya)/nbPylones;
@@ -81,39 +94,6 @@ float[] trouveTousZ(int N, float xd, float yd, float xa, float ya) {
   }
   
   return tabZ;
-}
-
-
-
-float[][] trouveCollines() {
-  // Pour pouvoir placer les éoliennes en haut des plus hautes collines (donc dans la neige haha)
-  // Eventuellement rajouter un paramètre pour savoir le nombre d'éoliennes qu'on veut placer
-  float[][] maxHaut = new float[3][3];
-  for (int l = 0; l<maxHaut.length; l++) {
-    for (int c = 0; c<maxHaut[l].length; c++) {
-      maxHaut[l][c] = -500;
-    }
-  }
-    
-  for (int i = 0; i < terrain.getChildCount(); i++) {
-    for (int j = 0; j < terrain.getChild(i).getVertexCount(); j++) {
-      PVector v = terrain.getChild(i).getVertex(j);
-      if (v.z > maxHaut[0][2]) {
-        maxHaut[0][2] = v.z;
-        maxHaut[0][0] = v.x;
-        maxHaut[0][1] = v.y;
-      } else if (v.z > maxHaut[1][2]) {
-        maxHaut[1][2] = v.z;
-        maxHaut[1][0] = v.x;
-        maxHaut[1][1] = v.y;
-      } else if (v.z > maxHaut[2][2]) {
-        maxHaut[2][2] = v.z;
-        maxHaut[1][0] = v.x;
-        maxHaut[1][1] = v.y;
-      }
-    }
-  }
-  return maxHaut;
 }
 
 
