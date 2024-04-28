@@ -128,13 +128,68 @@ float[][] trouveCollines() {
 }
 
 
-void affichePylones(float x, float y, float z) {
+void affichePylones(float xd, float yd, float zd, float ecartX, float ecartY, float hauteur) {
   //Fonction pour dessiner les pylones et les fils qui les relient
+  float grandeL = hauteur/8;
+  float hautT = hauteur/20;
+  float petiteH = hauteur - hautT;
+  for (int p = 0; p < nbPylones; p++) {
+    pushMatrix();
+    float x = xd+p*ecartX;
+    float y = yd+p*ecartY;
+    float z = tabZ[p] + (19*hautT + 2*hautT);
+    translate(x, y, tabZ[p]);
+    strokeWeight(2);
+    shape(pylone);
+    popMatrix();
+    if (p < nbPylones-1) {
+      strokeWeight(1);
+      float zz = tabZ[p+1] + (19*hautT + 2*hautT);
+      float dist = dist(x, y, z, x+ecartX, y+ecartY, zz);
+      float xgg = x + 5*grandeL/2.;
+      float xg = x + 3*grandeL/2.;
+      float xdtdt = x - 5*grandeL/2.;
+      float xdt = x - 3*grandeL/2.;
+      
+      float yy = y+ecartY;
+      
+      // Bout gauche
+      float xx = xgg+ecartX;
+      beginShape();
+      vertex(xgg, y, z);
+      bezierVertex((xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      endShape();
+
+      // Bout droite
+      xx = xdtdt+ecartX;
+      beginShape();
+      vertex(xdtdt, y, z);
+      bezierVertex((xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      endShape();     
+      
+      // Milieu gauche
+      xx = xg+ecartX;
+      beginShape();
+      vertex(xg, y, z);
+      bezierVertex((xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      endShape();
+      
+      // Milieu droite
+      xx = xdt+ecartX;
+      beginShape();
+      vertex(xdt, y, z);
+      bezierVertex((xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      endShape();
+    }
+  }
 }
 
 
-void afficheEoliennes(float x, float y , float z) {
-  //Fonction pour dessiner les eoliennes en haut des collines
+void afficheEolienne(float x, float y) {
+  //Fonction pour dessiner les eoliennes aux coordonnées souhaitées
+  translate(x, y, trouveZ(x, y));
+  strokeWeight(2);
+  shape(eolienne);
 }
 
 
@@ -154,13 +209,13 @@ void draw(){
   color stroke = color(0, 8);
   noFill();
   stroke(0);
-  strokeWeight(1);
-  float hauteur = 3;
-  eolienne = MyEolienne(hauteur, fill, stroke);
+  strokeWeight(2);
+  float hauteur = 5;
+  eolienne = MyEolienne(3*hauteur/2, fill, stroke);
+  eolienne.rotateX(PI/2);
   pylone = MyPylone(hauteur);
   pylone.rotateX(PI/2);
   
-  float h2 = hauteur/20.;
   float xd = 20;
   float yd = 100;
   float zd = tabZ[0];
@@ -171,38 +226,21 @@ void draw(){
   float ecartY = -abs(yd-ya)/nbPylones;
   
   if (affichePylones) {
-    for (int p = 0; p < nbPylones; p++) {
-      pushMatrix();
-      float x = xd+p*ecartX;
-      float y = yd+p*ecartY;
-      float z = tabZ[p] + (19*h2 + 2*h2);
-      translate(x, y, tabZ[p]);
-      shape(pylone);
-      popMatrix();
-      if (p < nbPylones-1) {
-        float xx = x+ecartX;
-        float yy = y+ecartY;
-        float zz = tabZ[p+1] + (19*h2 + 2*h2);
-        float dist = dist(x, y, z, xx, yy, zz);
-        
-        // Bout gauche
-        // Milieu gauche
-        // Bout droite
-        // Milieu droite
-        beginShape();
-        vertex(x, y, z);
-        bezierVertex((x+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (x+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
-        endShape();
-      }
-      //popMatrix();
-    }
+    pushMatrix();
+    affichePylones(xd, yd, zd, ecartX, ecartY, hauteur);
+    popMatrix();
   }
   
   if (afficheEoliennes) {
-    float[][] pos = trouveCollines();
-    // Faire une boucle for pour placer les éoliennes (avec des translates comme pour 
-    //    les pylones, mais adapté car cette fois on a la position exacte et pas 
-    //    l'écart entre chaque objet !!)
+    pushMatrix();
+    afficheEolienne(110, 90);
+    popMatrix();
+    pushMatrix();
+    afficheEolienne(xa, ya);
+    popMatrix();
+    pushMatrix();
+    afficheEolienne(xa+20, ya-3*ecartY);
+    popMatrix();
   }
 
 }

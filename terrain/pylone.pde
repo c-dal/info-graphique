@@ -81,6 +81,8 @@ PShape pyramide(float hauteur, float petiteL, float petiteH){
 PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL) {
   PShape shape = createShape(GROUP);
   
+  // Attache la plus proche de la structure
+  // Baton vertical
   PShape s1 = createShape();
   s1.beginShape();
   s1.vertex(3.*grandeL/2., petiteH);
@@ -88,6 +90,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s1.vertex(3.*grandeL/2., petiteH);
   s1.endShape();
   
+  // Baton horizontal le plus bas
   PShape s2 = createShape();
   s2.beginShape();
   s2.vertex(3.*grandeL/2. - petiteL, petiteH + hautTriangle/2.);
@@ -95,6 +98,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s2.vertex(3.*grandeL/2. - petiteL, petiteH + hautTriangle/2.);
   s2.endShape();  
   
+  // Baton horizontal du milieu
   PShape s3 = createShape();
   s3.beginShape();
   s3.vertex(3.*grandeL/2. - petiteL, petiteH + hautTriangle);
@@ -102,6 +106,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s3.vertex(3.*grandeL/2. - petiteL, petiteH + hautTriangle);
   s3.endShape();
   
+  // Baton horizontal du haut
   PShape s4 = createShape();
   s4.beginShape();
   s4.vertex(3.*grandeL/2. - petiteL, petiteH + 3.*hautTriangle/2.);
@@ -109,6 +114,8 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s4.vertex(3.*grandeL/2. - petiteL, petiteH + 3.*hautTriangle/2.);
   s4.endShape();
   
+  // Attache la plus loin de la structure
+  // Baton vertical
   PShape s5 = createShape();
   s5.beginShape();
   s5.vertex(5.*grandeL/2., petiteH);
@@ -116,6 +123,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s5.vertex(5.*grandeL/2., petiteH);
   s5.endShape();
   
+  // Baton horizontal le plus bas
   PShape s6 = createShape();
   s6.beginShape();
   s6.vertex(5.*grandeL/2. - petiteL, petiteH + hautTriangle/2.);
@@ -123,6 +131,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s6.vertex(5.*grandeL/2. - petiteL, petiteH + hautTriangle/2.);
   s6.endShape();  
   
+  // Baton horizontal du milieu
   PShape s7 = createShape();
   s7.beginShape();
   s7.vertex(5.*grandeL/2. - petiteL, petiteH + hautTriangle);
@@ -130,6 +139,7 @@ PShape attaches(float grandeL, float petiteH, float hautTriangle, float petiteL)
   s7.vertex(5.*grandeL/2. - petiteL, petiteH + hautTriangle);
   s7.endShape();
   
+  // Baton horizontal du haut
   PShape s8 = createShape();
   s8.beginShape();
   s8.vertex(5.*grandeL/2. - petiteL, petiteH + 3.*hautTriangle/2.);
@@ -253,8 +263,8 @@ PShape croisillons(float grandeL, float petiteL, float petiteH) {
 
 
 PShape MyPylone(float hauteur){
-  float grandeL = hauteur/8;
   float petiteL = hauteur/30;
+  float grandeL = hauteur/8;
   float hautTriangle = hauteur/20;
   float petiteH = hauteur - hautTriangle;
   
