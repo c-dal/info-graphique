@@ -5,7 +5,7 @@ PShape terrain;
 PShape eolienne;
 PShape pylone;
 
-int nbPylones = 15;
+int nbPylones = 7;
 float[] tabZ;
 
 float eyeX = 0;
@@ -128,6 +128,16 @@ float[][] trouveCollines() {
 }
 
 
+void affichePylones(float x, float y, float z) {
+  //Fonction pour dessiner les pylones et les fils qui les relient
+}
+
+
+void afficheEoliennes(float x, float y , float z) {
+  //Fonction pour dessiner les eoliennes en haut des collines
+}
+
+
 void draw(){
   shader(monProgrammeShader);
   background(145., 210., 250.);
@@ -150,22 +160,41 @@ void draw(){
   pylone = MyPylone(hauteur);
   pylone.rotateX(PI/2);
   
+  float h2 = hauteur/20.;
   float xd = 20;
   float yd = 100;
+  float zd = tabZ[0];
   float xa = 40;
   float ya = -115;
+  float za = tabZ[nbPylones-1];
   float ecartX = abs(xd-xa)/nbPylones;
-  float ecartY = abs(yd-ya)/nbPylones;
+  float ecartY = -abs(yd-ya)/nbPylones;
   
   if (affichePylones) {
     for (int p = 0; p < nbPylones; p++) {
       pushMatrix();
-      translate(xd+p*ecartX, yd-p*ecartY, tabZ[p]);
+      float x = xd+p*ecartX;
+      float y = yd+p*ecartY;
+      float z = tabZ[p] + (19*h2 + 2*h2);
+      translate(x, y, tabZ[p]);
       shape(pylone);
-      if (p >= 1) {
-        shape(filAttache(0, 0, 0, ecartX, -ecartY, -tabZ[p-1], hauteur));
-      }
       popMatrix();
+      if (p < nbPylones-1) {
+        float xx = x+ecartX;
+        float yy = y+ecartY;
+        float zz = tabZ[p+1] + (19*h2 + 2*h2);
+        float dist = dist(x, y, z, xx, yy, zz);
+        
+        // Bout gauche
+        // Milieu gauche
+        // Bout droite
+        // Milieu droite
+        beginShape();
+        vertex(x, y, z);
+        bezierVertex((x+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (x+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+        endShape();
+      }
+      //popMatrix();
     }
   }
   
