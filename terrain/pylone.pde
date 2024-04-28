@@ -270,9 +270,9 @@ PShape MyPylone(float hauteur){
   
   PShape pylone = createShape(GROUP);
   pylone.addChild(structure(grandeL, petiteL, petiteH));
+  pylone.addChild(croisillons(grandeL, petiteL, petiteH));
   pylone.addChild(pyramide(hauteur, petiteL, petiteH));
   pylone.addChild(deuxBras(hauteur, petiteH, grandeL, petiteL));
-  pylone.addChild(croisillons(grandeL, petiteL, petiteH));
   
   return pylone;
 }
