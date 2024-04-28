@@ -262,7 +262,11 @@ void keyPressed(){
           dir.rotate(-PI/50.);
       }
     } else {
-      if (key == 'p' || key == 'P') {
+      if (key == 'm' || key == 'M') {
+        eyeZ += 1.;
+      } else if (key == 'd' || key == 'D') {
+        eyeZ -= 1.;
+      } else if (key == 'p' || key == 'P') {
         affichePylones = !affichePylones;
       } else if (key == 'e' || key == 'E') {
         afficheEoliennes = !afficheEoliennes;
