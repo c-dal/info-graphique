@@ -5,7 +5,7 @@ PShape terrain;
 PShape eolienne;
 PShape pylone;
 
-int nbPylones = 10;
+int nbPylones = 20;
 float[] tabZ;
 
 float eyeX = 0;
@@ -115,7 +115,7 @@ void draw(){
   noFill();
   stroke(0);
   strokeWeight(2);
-  float hauteur = 5;
+  float hauteur = 2;
   eolienne = MyEolienne(2*hauteur, fill, stroke);
   eolienne.rotateX(PI/2);
   pylone = MyPylone(hauteur);

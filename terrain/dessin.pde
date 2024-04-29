@@ -47,28 +47,28 @@ void affichePylones(float xd, float yd, float ecartX, float ecartY, float hauteu
       float xx = xgg+ecartX;
       beginShape();
       vertex(xgg, y, z);
-      bezierVertex((xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      bezierVertex((xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., (xgg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., xx, yy, zz);
       endShape();
 
       // Bout droite
       xx = xdtdt+ecartX;
       beginShape();
       vertex(xdtdt, y, z);
-      bezierVertex((xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      bezierVertex((xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., (xdtdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., xx, yy, zz);
       endShape();     
       
       // Milieu gauche
       xx = xg+ecartX;
       beginShape();
       vertex(xg, y, z);
-      bezierVertex((xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      bezierVertex((xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., (xg+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., xx, yy, zz);
       endShape();
       
       // Milieu droite
       xx = xdt+ecartX;
       beginShape();
       vertex(xdt, y, z);
-      bezierVertex((xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., (xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*10., xx, yy, zz);
+      bezierVertex((xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., (xdt+xx)/2., (y+yy)/2., (z+zz)/2.-sq(dist/100.)*50., xx, yy, zz);
       endShape();
     }
   }
