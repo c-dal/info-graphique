@@ -108,7 +108,7 @@ void draw(){
               cameraZ/100.0, cameraZ*10.0);  
   shape(terrain);
   resetShader();
-  grilleSimple();
+  //grilleSimple();
   
   color fill = color(230);
   color stroke = color(0, 8);
@@ -116,7 +116,7 @@ void draw(){
   stroke(0);
   strokeWeight(2);
   float hauteur = 5;
-  eolienne = MyEolienne(3*hauteur/2, fill, stroke);
+  eolienne = MyEolienne(2*hauteur, fill, stroke);
   eolienne.rotateX(PI/2);
   pylone = MyPylone(hauteur);
   pylone.rotateX(PI/2);
